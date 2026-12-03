@@ -31,13 +31,13 @@ class RepoInfo:
 # 要求：
 # 1. 拼出 URL: f"https://api.github.com/repos/{repo_name}"
 # 2. 用 httpx.get(url, timeout=10.0) 发请求
-# 3. 调用 resp.raise_for_status() 检查状态码（非 2xx 会自动抛 httpx.HTTPStatusError）
+# 3. 调用 检查状态码（非 2xx 会自动抛 httpx.HTTPStatusError）
 # 4. 用 data = resp.json() 解析 JSON
 # 5. 返回一个 RepoInfo(...) 对象（注意：data.get("language") or "Unknown" 防止 None！）
 # ==========================================
 def fetch_repo(repo_name: str) -> RepoInfo:
     url = f"https://api.github.com/repos/{repo_name}"
-    resp = httpx.get(url, timeout=10.0)
+    resp = httpx.get(url, timeout=10.0,follow_redirects=True)
     resp.raise_for_status()
     data = resp.json()
     return RepoInfo(
